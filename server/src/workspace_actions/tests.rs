@@ -3435,8 +3435,11 @@ impl MetadataStore for CountingCommitLookupMeta {
         r: &str,
         ep: &str,
         ws: &str,
-    ) -> crate::store::StoreResult<bool> {
-        self.inner.delete_workspace_for_project(r, ep, ws).await
+        receipt: Option<&crate::store::RequestReceipt>,
+    ) -> crate::store::StoreResult<crate::store::Receipted<bool>> {
+        self.inner
+            .delete_workspace_for_project(r, ep, ws, receipt)
+            .await
     }
 }
 
@@ -5606,9 +5609,10 @@ async fn read_tree_validates_entries_upfront_and_deduplicates_symlink_fetches() 
             repo_id: &str,
             expected_project_id: &str,
             workspace_name: &str,
-        ) -> StoreResult<bool> {
+            receipt: Option<&crate::store::RequestReceipt>,
+        ) -> StoreResult<crate::store::Receipted<bool>> {
             self.inner
-                .delete_workspace_for_project(repo_id, expected_project_id, workspace_name)
+                .delete_workspace_for_project(repo_id, expected_project_id, workspace_name, receipt)
                 .await
         }
     }
@@ -6743,9 +6747,10 @@ impl MetadataStore for GatedWalkMeta {
         repo_id: &str,
         expected_project_id: &str,
         workspace_name: &str,
-    ) -> crate::store::StoreResult<bool> {
+        receipt: Option<&crate::store::RequestReceipt>,
+    ) -> crate::store::StoreResult<crate::store::Receipted<bool>> {
         self.inner
-            .delete_workspace_for_project(repo_id, expected_project_id, workspace_name)
+            .delete_workspace_for_project(repo_id, expected_project_id, workspace_name, receipt)
             .await
     }
 }
@@ -8804,9 +8809,10 @@ impl MetadataStore for GatedSqliteMeta {
         repo_id: &str,
         expected_project_id: &str,
         workspace_name: &str,
-    ) -> crate::store::StoreResult<bool> {
+        receipt: Option<&crate::store::RequestReceipt>,
+    ) -> crate::store::StoreResult<crate::store::Receipted<bool>> {
         self.inner
-            .delete_workspace_for_project(repo_id, expected_project_id, workspace_name)
+            .delete_workspace_for_project(repo_id, expected_project_id, workspace_name, receipt)
             .await
     }
 }
@@ -10651,9 +10657,10 @@ async fn concurrent_inline_run_actions_cas_retry_on_sqlite() {
             repo_id: &str,
             expected_project_id: &str,
             workspace_name: &str,
-        ) -> StoreResult<bool> {
+            receipt: Option<&crate::store::RequestReceipt>,
+        ) -> StoreResult<crate::store::Receipted<bool>> {
             self.inner
-                .delete_workspace_for_project(repo_id, expected_project_id, workspace_name)
+                .delete_workspace_for_project(repo_id, expected_project_id, workspace_name, receipt)
                 .await
         }
     }
